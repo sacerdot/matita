@@ -4,7 +4,7 @@
 
 include "canale/albero/nomi_liberi.ma".
 include "canale/albero/nomi_ap_legati.ma".
-include "canale/eminenza/nomi_ap_liberi.ma".
+include "canale/albero/nomi_ap_liberi.ma".
 include "canale/notazione/condizione_b.ma".
 
 (* Nomi legati alla portata ristretta ***************************************)

@@ -4,12 +4,23 @@
 
 include "ground/xoa/ex_5_2.ma".
 include "ground/xoa/ex_3_2.ma".
-include "canale/eminenza/nomi_ap_legati_1.ma".
+include "canale/albero/nomi_ap_legati_1.ma".
 include "canale/eminenza/sostituzione.ma".
 include "canale/notazione/conversione_alpha.ma".
 
 (* Passo alpha **************************************************************)
 
+(* Nota  : ⪰α non è simmetrico.
+   Vale  : 𝛌y.T(x,y) ⪰α 𝛌z.T(x,z/y)
+   Quindi: 𝛌x.𝛌y.T(x,y) ⪰α 𝛌y.𝛌z.T(y/x,z/y)
+   Ma non: 𝛌z.T(y/x,z/y) ⪰α 𝛌y.T(y/x,y)
+   Però  : 𝛌z.T(y/x,z/y) ⪰α 𝛌k.T(y/x,k/y)
+   Quindi: 𝛌y.𝛌z.T(y/x,z/y) ⪰α 𝛌x.𝛌k.T(x,k/y) ⪰α 𝛌x.𝛌y.T(x,y)
+*)
+(* Nota: ⪰α non è transitivo.
+   Vale: 𝛌x.𝛌z.T(x,z) ⪰α 𝛌y.𝛌z.T(y/x,z) ⪰α 𝛌y.𝛌x.T(y/x,x/z)
+   Ma  : 𝛌z.T(x,z) ⪰α né 𝛌x.T(x,x/z) né 𝛌x.T(y/x,x/z)
+*)
 inductive astep: relation2 (𝕋) (𝕋) ≝
 | astep_refs (r:ℝ):
   astep r r

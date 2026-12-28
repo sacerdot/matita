@@ -5,7 +5,7 @@
 include "ground/subsets/subset_nimply_or_le.ma".
 include "ground/subsets/subset_listed_nimply.ma".
 include "ground/subsets/subset_help.ma".
-include "canale/eminenza/nomi_ap_liberi_le.ma".
+include "canale/albero/nomi_ap_liberi_le.ma".
 include "canale/eminenza/sostituzione.ma".
 
 (* Sostituzione *************************************************************)

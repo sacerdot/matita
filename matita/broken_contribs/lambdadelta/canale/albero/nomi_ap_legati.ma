@@ -10,7 +10,7 @@ include "canale/notazione/nomi_legati.ma".
 
 (* Nomi legati alla portata *************************************************)
 
-(* Nota: nomi legati in U la cui portata soddisfa la condizione R *)
+(* Nota: nomi legati in U la cui portata soddisfa le condizione R1 e R2 *)
 rec definition ap_legati (R1) (R2) (U) on U: 𝒫❨𝕍❩ ≝
 match U with
 [ Refs _   ⇒ (Ⓕ)
