@@ -8,8 +8,8 @@ include "ground/subsets/subset_nimply_ol_le.ma".
 include "ground/subsets/subset_nimply_and_le.ma".
 include "ground/subsets/subset_nimply_and_or_le.ma".
 include "canale/albero/nomi_liberi_restrizione.ma".
-include "canale/albero/nomi_ap_legati_1_le.ma".
-include "canale/albero/nomi_ap_liberi.ma".
+include "canale/eminenza/nomi_ap_legati_1_le.ma".
+include "canale/eminenza/nomi_ap_liberi.ma".
 
 (* Nomi liberi alla portata *************************************************)
 

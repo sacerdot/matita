@@ -8,7 +8,7 @@ include "canale/notazione/termine.ma".
 (* Categoria dei termini ****************************************************)
 
 (* Nota: un termine è una combinazione completa di costrutti elementari *)
-(* Nota: metavariabili: T, U, V, W, X, Y, Z senza grazie *)
+(* Nota: metavariabili: T, U, V, W, X, Y, Z con grazie *)
 inductive termine: Type[0] ≝
 | Refs: (ℝ) → termine
 | NAbs: (𝕍) → termine → termine     (* vimcola i riferimenti nominali *)
@@ -23,7 +23,7 @@ interpretation
   'CategoriaT = (termine).
 
 interpretation
-  "astrazione per nome (termine)"
+  "astrazione nominale (termine)"
   'AstrazioneNome x T = (NAbs x T).
 
 interpretation

@@ -2,7 +2,7 @@
    ed è distribuito ai sensi della licenza GNU GPL versione 2
 *)
 
-include "canale/albero/nomi_ap_legati_3_1.ma".
+include "canale/eminenza/nomi_ap_legati_3_1.ma".
 include "canale/eminenza/sostituzione_ap_legati_3.ma".
 include "canale/eminenza/passo_alpha_liberi.ma".
 

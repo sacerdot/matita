@@ -6,7 +6,7 @@ include "canale/albero/riferimento_uguaglianza.ma".
 include "canale/albero/termine.ma".
 include "canale/notazione/sostituzione.ma".
 
-(* Sostituzione completa ****************************************************)
+(* Sostituzione sequenziale completa ****************************************)
 
 rec definition sost (y:𝕍) (W) (U) on U: 𝕋 ≝
 match U with

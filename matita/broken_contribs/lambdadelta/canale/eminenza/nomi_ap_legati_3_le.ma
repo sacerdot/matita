@@ -3,7 +3,7 @@
 *)
 
 include "canale/albero/nomi_ap_legati_le.ma".
-include "canale/albero/nomi_ap_legati_3.ma".
+include "canale/eminenza/nomi_ap_legati_3.ma".
 
 (* Nomi legati alla portata ristretta ***************************************)
 

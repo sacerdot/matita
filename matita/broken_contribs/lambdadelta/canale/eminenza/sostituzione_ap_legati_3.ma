@@ -3,7 +3,7 @@
 *)
 
 include "ground/subsets/subset_or_3_or_le.ma".
-include "canale/albero/nomi_ap_legati_3_le.ma".
+include "canale/eminenza/nomi_ap_legati_3_le.ma".
 include "canale/eminenza/sostituzione_ap_legati_1.ma".
 include "canale/eminenza/sostituzione_ap_liberi.ma".
 

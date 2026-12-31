@@ -3,7 +3,7 @@
 *)
 
 include "canale/albero/nomi_liberi_restrizione.ma".
-include "canale/albero/nomi_ap_legati_1_le.ma".
+include "canale/eminenza/nomi_ap_legati_1_le.ma".
 include "canale/eminenza/sostituzione_liberi.ma".
 
 (* Sostituzione *************************************************************)
