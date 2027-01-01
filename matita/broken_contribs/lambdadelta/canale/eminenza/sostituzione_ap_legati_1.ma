@@ -8,28 +8,36 @@ include "canale/eminenza/sostituzione_liberi.ma".
 
 (* Sostituzione *************************************************************)
 
-(* Costruzioni coi nomi legati alla portata e l'inclusione ******************)
+(* Distruzioni coi nomi legati alla portata *********************************)
 
-lemma ap_legati_1_sost_ge_sx (y1) (y2) (W) (T):
-      ❨y2ϵℱT❩ℬ[y1]W ⊆ ℬ[y1]⦋W/y2⦌T.
-#y1 #y2 #W #T elim T -T
+lemma in_ap_legati_1_des_sost_sestesso (x1) (x2) (T):
+      x1 ϵ ℬ[x2]⦋x2/x1⦌T → x1 ϵ ℬ[x2]T.
+#x1 #x2 #T elim T -T
 [ #r
-  @(subset_le_trans … @ liberi_rest_refs_le …)
-  @subset_rest_le_gen #H0 destruct
-  <sost_refs_eq //
+  elim (eq_riferimento_dec x1 r) #Hnx1r destruct
+  [ <sost_refs_eq | <(sost_refs_neq … Hnx1r) -Hnx1r ] #H0
+  elim (subset_nin_inv_empty ?? H0)
 | #x #T #IH
-  @(subset_le_trans … @ liberi_rest_nabs_le …)
-  @subset_rest_le_gen #Hny2x
-  @subset_rest_le_gen #Hy2
-  <(sost_nabs_neq … Hny2x)
-  @(subset_le_trans … @ subset_rest_le_inv_gen ???? Hy2 IH) //
-| #T #V #IHT #IHV
-  <sost_appl <ap_legati_appl
-  @(subset_le_trans … @ liberi_rest_appl_le …)
-  @(subset_or_le_repl … IHT … IHV)
-| #T #IH <sost_aabs <ap_legati_aabs <liberi_aabs //
+  elim (eq_nome_dec x1 x) #Hnx1x destruct
+  [ <sost_nabs_eq | <(sost_nabs_neq … Hnx1x) ] #H0
+  elim (in_ap_legati_1_inv_nabs … H0) -H0 *
+  [ #Hnx2x #Hx2 #_ -IH
+    /2 width=1 by ap_legati_1_nabs_ge_sx/
+  | #Hnx2x #Hx -IH
+    /3 width=1 by ap_legati_nabs_ge_dx/
+  | #Hnx2x #Hx2 #H0 destruct -IH
+    elim Hnx1x -Hnx1x //
+  | #Hnx2x #Hx1
+    /3 width=1 by ap_legati_nabs_ge_dx/
+  ]
+| #T #V #IHT #IHV * #Hx1
+  /3 width=2 by subset_or_in_dx, subset_or_in_sx/
+| #T #IHT #Hx1
+  /2 width=2 by/
 ]
-qed.
+qed-.
+
+(* Costruzioni coi nomi legati alla portata e l'inclusione ******************)
 
 lemma ap_legati_1_sost_ge_dx (y1) (y2) (W) (T):
       y1 ⧸= y2 → ℬ[y1]T ⊆ ℬ[y1]⦋W/y2⦌T.
@@ -44,11 +52,13 @@ lemma ap_legati_1_sost_ge_dx (y1) (y2) (W) (T):
     @ap_legati_1_nabs_ge_sx [ // ]
     @liberi_sost_ge_dx
     /4 width=1 by subset_in_inv_single, subset_in_nimp/
-  | elim (eq_nome_dec y2 x) #Hny2x destruct
-    [ <sost_nabs_eq -IH
-      @(subset_le_trans ????? @ ap_legati_nabs_ge_dx …) //
+  | #Hny1x
+    elim (eq_nome_dec y2 x) #Hny2x destruct
+    [ <sost_nabs_eq -Hny1x -IH
+      /2 width=1 by ap_legati_1_nabs_ge_dx/
     | @(subset_le_trans … IH) -IH
-      <(sost_nabs_neq … Hny2x) //
+      <(sost_nabs_neq … Hny2x)
+      /3 width=1 by ap_legati_nabs_ge_dx/
     ]
   ]
 | #T #V #IHT #IHV
@@ -135,7 +145,7 @@ theorem sost_sost_interna (y2) (y1) (V2) (V1) (T):
       /3 width=1 by ap_legati_1_nabs_ge_sx/
     | <(sost_nabs_neq … Hny1x) <(sost_nabs_neq … Hny1x)
       <(sost_nabs_neq … Hny2x) <IH -IH
-      /3 width=1 by ap_legati_nabs_ge_dx, in_liberi_nabs/
+      /4 width=1 by ap_legati_nabs_ge_dx, in_liberi_nabs/
     ]
   | <(sost_non_libero … Hny1) <(sost_non_libero … Hny1)
     <(sost_non_libero … H1ny2) //

@@ -1,0 +1,22 @@
+(* Costruzioni coi nomi legati alla portata e l'inclusione ******************)
+
+lemma ap_legati_1_sost_ge_sx (y1) (y2) (W) (T):
+      ❨y2ϵℱT❩ℬ[y1]W ⊆ ℬ[y1]⦋W/y2⦌T.
+#y1 #y2 #W #T elim T -T
+[ #r
+  @(subset_le_trans … @ liberi_rest_refs_le …)
+  @subset_rest_le_gen #H0 destruct
+  <sost_refs_eq //
+| #x #T #IH
+  @(subset_le_trans … @ liberi_rest_nabs_le …)
+  @subset_rest_le_gen #Hny2x
+  @subset_rest_le_gen #Hy2
+  <(sost_nabs_neq … Hny2x)
+  @(subset_le_trans … @ subset_rest_le_inv_gen ???? Hy2 IH) //
+| #T #V #IHT #IHV
+  <sost_appl <ap_legati_appl
+  @(subset_le_trans … @ liberi_rest_appl_le …)
+  @(subset_or_le_repl … IHT … IHV)
+| #T #IH <sost_aabs <ap_legati_aabs <liberi_aabs //
+]
+qed.
