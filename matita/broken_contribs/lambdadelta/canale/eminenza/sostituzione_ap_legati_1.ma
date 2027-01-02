@@ -10,9 +10,9 @@ include "canale/eminenza/sostituzione_liberi.ma".
 
 (* Distruzioni coi nomi legati alla portata *********************************)
 
-lemma in_ap_legati_1_des_sost_sestesso (x1) (x2) (T):
-      x1 ϵ ℬ[x2]⦋x2/x1⦌T → x1 ϵ ℬ[x2]T.
-#x1 #x2 #T elim T -T
+lemma in_ap_legati_1_des_sost_sestesso (z:𝕍) (x1) (x2) (T):
+      x1 ϵ ℬ[x2]⦋z/x1⦌T → x1 ϵ ℬ[x2]T.
+#z #x1 #x2 #T elim T -T
 [ #r
   elim (eq_riferimento_dec x1 r) #Hnx1r destruct
   [ <sost_refs_eq | <(sost_refs_neq … Hnx1r) -Hnx1r ] #H0

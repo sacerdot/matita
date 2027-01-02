@@ -30,6 +30,6 @@ lemma astep_simmetrica:
 [ @astep_i |*: // ]
 [ /2 width=1 by/
 | /4 width=2 by in_liberi_sost_des_refs_refl/
-| /4 width=2 by in_ap_legati_1_des_sost_sestesso, in_ap_legati_1_des_liberi/
+| /4 width=3 by in_ap_legati_1_des_sost_sestesso, in_ap_legati_1_des_liberi/
 ]
 qed-.
